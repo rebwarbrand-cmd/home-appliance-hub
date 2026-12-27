@@ -8,6 +8,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/vazirmatn";
+@import "@fontsource/noto-kufi-arabic/600.css";
+@import "@fontsource/noto-kufi-arabic/800.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -32,6 +35,14 @@
  */
 
 @theme inline {
+  --font-sans: "Vazirmatn Variable", system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "Vazirmatn Variable", sans-serif;
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-forest: var(--forest);
+  --color-forest-foreground: var(--forest-foreground);
+  --color-neon: var(--neon);
+  --color-neon-foreground: var(--neon-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,26 +86,33 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.75rem;
+  /* Brand green from the logo; night from the storefront; neon from the showroom light strips. */
+  --background: oklch(0.975 0.006 165);
+  --foreground: oklch(0.22 0.028 168);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.22 0.028 168);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.52 0.095 166);
+  --primary-foreground: oklch(0.99 0.003 165);
+  --secondary: oklch(0.935 0.022 165);
+  --secondary-foreground: oklch(0.3 0.055 168);
+  --muted: oklch(0.945 0.012 165);
+  --muted-foreground: oklch(0.47 0.028 168);
+  --accent: oklch(0.935 0.022 165);
+  --accent-foreground: oklch(0.3 0.055 168);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.89 0.018 165);
+  --input: oklch(0.89 0.018 165);
+  --ring: oklch(0.62 0.12 160);
+  --night: oklch(0.16 0.008 75);
+  --night-foreground: oklch(0.96 0.008 85);
+  --forest: oklch(0.4 0.082 163);
+  --forest-foreground: oklch(0.98 0.008 160);
+  --neon: oklch(0.85 0.19 152);
+  --neon-foreground: oklch(0.2 0.045 165);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -151,8 +169,41 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* The showroom wall: brand green with vertical light strips. */
+@utility showroom-wall {
+  background-color: var(--forest);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 118px,
+    color-mix(in oklab, var(--neon) 14%, transparent) 118px 130px,
+    color-mix(in oklab, var(--neon) 80%, transparent) 130px 132px,
+    color-mix(in oklab, var(--neon) 14%, transparent) 132px 144px,
+    transparent 144px 180px
+  );
+}
+
+@utility led-bar {
+  height: 3px;
+  width: 4rem;
+  border-radius: 999px;
+  background-color: var(--neon);
+  box-shadow: 0 0 14px var(--neon);
 }
